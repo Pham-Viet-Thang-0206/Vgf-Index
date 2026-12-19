@@ -3,7 +3,7 @@ import Navigo from 'navigo'
 import { routers } from './router'
 import { MainLayout } from '../layouts/MainLayout'
 import { loadTicker } from '../components/Ticker'
-import {loadMarketSummary} from '../pages/HomePage'
+import { loadMarketSummary } from '../pages/HomePage'
 import { initClock } from '../utils/clock'
 
 const router = new Navigo('/')
@@ -22,13 +22,14 @@ function renderPage(page: () => string, layout: string): void {
       pageContainer = document.querySelector('#page')
 
       loadTicker()
-      loadMarketSummary()
+
       initClock()
     }
 
     if (pageContainer) {
       pageContainer.innerHTML = page()
     }
+    loadMarketSummary()
   } else {
     app.innerHTML = page()
   }
